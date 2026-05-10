@@ -88,8 +88,19 @@ const findEditThenSave = (personId, done) => {
   });
 };
 
+// Perform New Updates on a Document Using model.findOneAndUpdate()
 const findAndUpdate = (personName, done) => {
-  done(null);
+  
+  Person.findOneAndUpdate(
+    { name: personName },
+    { age: 20 },
+    { new: true },
+    (err, data) => {
+    if(err) return done(err);
+    done(null, data);
+  },
+  );
+  
 };
 
 const removeById = (personId, done) => {
