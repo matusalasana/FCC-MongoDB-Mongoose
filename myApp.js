@@ -1,61 +1,71 @@
 require('dotenv').config();
 
+const mongoose = require("mongoose");
 
-let Person;
+mongoose.set('strictQuery', false);
 
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("✅ MongoDB Atlas Connected");
+  } catch (error) {
+    console.log("Connection Error:", error.message);
+  }
+};
+
+connectDB();
+
+const personSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true
+  },
+  age: Number,
+  favoriteFoods: [String]
+});
+
+const Person = mongoose.model("Person", personSchema);
+
+// FCC functions (still to implement)
 const createAndSavePerson = (done) => {
-  done(null /*, data*/);
+  done(null);
 };
 
 const createManyPeople = (arrayOfPeople, done) => {
-  done(null /*, data*/);
+  done(null);
 };
 
 const findPeopleByName = (personName, done) => {
-  done(null /*, data*/);
+  done(null);
 };
 
 const findOneByFood = (food, done) => {
-  done(null /*, data*/);
+  done(null);
 };
 
 const findPersonById = (personId, done) => {
-  done(null /*, data*/);
+  done(null);
 };
 
 const findEditThenSave = (personId, done) => {
-  const foodToAdd = "hamburger";
-
-  done(null /*, data*/);
+  done(null);
 };
 
 const findAndUpdate = (personName, done) => {
-  const ageToSet = 20;
-
-  done(null /*, data*/);
+  done(null);
 };
 
 const removeById = (personId, done) => {
-  done(null /*, data*/);
+  done(null);
 };
 
 const removeManyPeople = (done) => {
-  const nameToRemove = "Mary";
-
-  done(null /*, data*/);
+  done(null);
 };
 
 const queryChain = (done) => {
-  const foodToSearch = "burrito";
-
-  done(null /*, data*/);
+  done(null);
 };
-
-/** **Well Done !!**
-/* You completed these challenges, let's go celebrate !
- */
-
-//----- **DO NOT EDIT BELOW THIS LINE** ----------------------------------
 
 exports.PersonModel = Person;
 exports.createAndSavePerson = createAndSavePerson;
