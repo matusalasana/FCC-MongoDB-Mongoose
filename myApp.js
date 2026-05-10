@@ -112,8 +112,14 @@ const removeById = (personId, done) => {
   )
 };
 
+// Delete Many Documents with model.remove()
 const removeManyPeople = (done) => {
-  done(null);
+  const nameToRemove = "Mary";
+
+  Person.deleteMany({ name: nameToRemove }, (err, result) => {
+    if (err) return done(err);
+    done(null, result);
+  });
 };
 
 const queryChain = (done) => {
