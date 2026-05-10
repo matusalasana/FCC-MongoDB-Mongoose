@@ -90,7 +90,6 @@ const findEditThenSave = (personId, done) => {
 
 // Perform New Updates on a Document Using model.findOneAndUpdate()
 const findAndUpdate = (personName, done) => {
-  
   Person.findOneAndUpdate(
     { name: personName },
     { age: 20 },
@@ -100,11 +99,17 @@ const findAndUpdate = (personName, done) => {
     done(null, data);
   },
   );
-  
 };
 
+// Delete One Document Using model.findByIdAndRemove
 const removeById = (personId, done) => {
-  done(null);
+  Person.findByIdAndRemove(
+    { _id: personId },
+    (err, data) => {
+      if(err) return done(err);
+      done(null, data);
+    }
+  )
 };
 
 const removeManyPeople = (done) => {
