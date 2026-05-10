@@ -56,15 +56,20 @@ const findPeopleByName = (personName, done) => {
 });
 };
 
+// FIND ONE BY FOOD
 const findOneByFood = (food, done) => {
   Person.findOne({favoriteFoods: food}, (err, data) => {
     if(err) return done(err);
-    return done(null, data)
+    done(null, data)
   })
 };
 
+// Use model.findById() to Search Your Database By _id
 const findPersonById = (personId, done) => {
-  done(null);
+  Person.findById({_id: personId}, (err, data) => {
+    if(err) return done(err);
+    done(null, data);
+  })
 };
 
 const findEditThenSave = (personId, done) => {
