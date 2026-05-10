@@ -28,7 +28,16 @@ const Person = mongoose.model("Person", personSchema);
 
 // FCC functions (still to implement)
 const createAndSavePerson = (done) => {
-  done(null);
+  const person = new Person({
+    name: "Sana",
+    age: 20,
+    favoriteFoods: ["Dabokolo", "burger"]
+  });
+
+  person.save(function (err, data) {
+    if (err) return done(err);
+    done(null, data);
+  });
 };
 
 const createManyPeople = (arrayOfPeople, done) => {
