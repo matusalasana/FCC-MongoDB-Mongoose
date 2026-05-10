@@ -40,7 +40,7 @@ const createAndSavePerson = (done) => {
   });
 };
 
-// Create many
+// Create many 
 const createManyPeople = (arrayOfPeople, done) => {
   Person.create(arrayOfPeople, (err, data) => {
     if (err) return done(err);
@@ -48,8 +48,12 @@ const createManyPeople = (arrayOfPeople, done) => {
   });
 };
 
+// Use model.find() to Search Your Database
 const findPeopleByName = (personName, done) => {
-  done(null);
+  Person.find({ name: personName }, (err, data) => {
+  if (err) return done(err);
+  done(null, data);
+});
 };
 
 const findOneByFood = (food, done) => {
