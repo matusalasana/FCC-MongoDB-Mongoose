@@ -26,7 +26,7 @@ const personSchema = new mongoose.Schema({
 
 const Person = mongoose.model("Person", personSchema);
 
-// FCC functions (still to implement)
+// Create one
 const createAndSavePerson = (done) => {
   const person = new Person({
     name: "Sana",
@@ -40,8 +40,12 @@ const createAndSavePerson = (done) => {
   });
 };
 
+// Create many
 const createManyPeople = (arrayOfPeople, done) => {
-  done(null);
+  Person.create(arrayOfPeople, (err, data) => {
+    if (err) return done(err);
+    done(null, data);
+  });
 };
 
 const findPeopleByName = (personName, done) => {
